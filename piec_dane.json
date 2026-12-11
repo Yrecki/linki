@@ -1,9 +1,9 @@
 {
-  "czas": "2026-12-11 23:13:54",
+  "czas": "2026-12-11 23:16:00",
   "ds": [0.00, 0.00, 0.00],
   "ds_ok": [false, false, false],
-  "bme_temp": 20.96,
-  "bme_wilg": 49.2,
+  "bme_temp": 21.05,
+  "bme_wilg": 49.6,
   "bme_cisn": 944.7,
   "bme_ok": true,
   "przekaznik_zadany": false,
