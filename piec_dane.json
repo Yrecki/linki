@@ -1,14 +1,14 @@
 {
-  "czas": "2026-12-12 09:52:10",
+  "czas": "2026-12-12 09:53:02",
   "ds": [0.00, 0.00, 0.00],
   "ds_ok": [false, false, false],
-  "bme_temp": 20.40,
-  "bme_wilg": 47.6,
+  "bme_temp": 20.36,
+  "bme_wilg": 47.1,
   "bme_cisn": 950.4,
   "bme_ok": true,
   "przekaznik_zadany": false,
   "przekaznik_potw": false,
   "przekaznik_blad": false,
-  "rssi": -44,
-  "boot": 75
+  "rssi": -46,
+  "boot": 76
 }
