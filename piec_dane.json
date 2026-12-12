@@ -1,10 +1,10 @@
 {
-  "czas": "2026-12-12 10:31:29",
+  "czas": "2026-12-12 10:33:35",
   "ds": [0.00, 0.00, 0.00],
   "ds_ok": [false, false, false],
   "bme_temp": 20.24,
-  "bme_wilg": 46.9,
-  "bme_cisn": 950.65,
+  "bme_wilg": 46.6,
+  "bme_cisn": 950.50,
   "bme_ok": true,
   "przekaznik_zadany": false,
   "przekaznik_potw": false,
