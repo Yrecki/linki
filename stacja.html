@@ -182,6 +182,10 @@
         WiFi: <strong class="value" id="rssi">—</strong>
         <span class="small" id="boots-wrap"></span>
       </p>
+      <p class="item">
+        Ostatni reset: <strong class="value" id="rst">—</strong>
+        <span class="minmax" id="rst-start"></span>
+      </p>
 
       <p class="item">
         Zapas pętli:
@@ -503,6 +507,17 @@ const DNI_TYG = ["Nie", "Pon", "Wto", "Śro", "Czw", "Pią", "Sob"];
 
       const boots = Number(dane.boots);
       el("boots-wrap").textContent = Number.isFinite(boots) ? "| Restartów NVS: " + boots : "";
+      const rstEl = el("rst");
+      const rstText = (typeof dane.reset === "string" && dane.reset.trim()) ? dane.reset : "—";
+      rstEl.textContent = rstText;
+      rstEl.className = "value " + (
+        rstText === "—" ? "" :
+        (rstText.includes("AWARIA") || rstText.includes("SPADEK") || rstText.includes("Watchdog")) ? "bad" : "good"
+      );
+
+      el("rst-start").textContent = (typeof dane.start === "string" && dane.start.trim())
+        ? "(" + dane.start + ")"
+        : "";
 
       const zapas = Number(dane.zapas_proc);
       el("zapas").textContent = Number.isFinite(zapas)
