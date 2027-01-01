@@ -1,0 +1,17 @@
+{
+  "czas": "2027-01-01 12:28:18",
+  "ds": [13.75, 13.25, 14.00],
+  "ds_ok": [true, true, true],
+  "bme_temp": 12.85,
+  "bme_wilg": 64.9,
+  "bme_cisn": 939.76,
+  "bme_ok": true,
+  "pokoj_temp": 18.5,
+  "pokoj_ok": true,
+  "pokoj_wiek_s": 18,
+  "przekaznik_zadany": false,
+  "przekaznik_potw": false,
+  "przekaznik_blad": false,
+  "rssi": -76,
+  "boot": 117
+}

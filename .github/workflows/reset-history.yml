@@ -1,0 +1,65 @@
+name: Czyszczenie historii commitow
+
+on:
+  schedule:
+    # Codziennie o 03:00 UTC (04:00 CET / 05:00 CEST)
+    - cron: '25 3 * * 5'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  deployments: write
+
+concurrency:
+  group: repo-main-write
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie aktualnych plików
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Spłaszczenie historii do jednego commita
+        run: |
+          domena="users"
+          domena="${domena}.noreply"
+          domena="${domena}.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@${domena}"
+          git checkout --orphan temp_branch
+          git commit -m "Automatyczny reset historii pomiarów"
+          git push --force origin HEAD:main
+
+      - name: Usunięcie starych wpisów Deployments
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ids=$(gh api "repos/${{ github.repository }}/deployments?environment=github-pages&per_page=100" --jq '.[1:][].id')
+          for id in $ids; do
+            gh api -X POST "repos/${{ github.repository }}/deployments/${id}/statuses" -f state=inactive >/dev/null || true
+            gh api -X DELETE "repos/${{ github.repository }}/deployments/${id}" >/dev/null || true
+          done
+
+      - name: Usunięcie starych wpisów z zakładki Actions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          wf_ids=$(gh api "repos/${{ github.repository }}/actions/workflows" --jq '.workflows[].id' 2>/dev/null || true)
+          for runda in 1 2 3 4 5 6; do
+            usunieto=0
+            for wf in $wf_ids; do
+              run_ids=$(gh api "repos/${{ github.repository }}/actions/workflows/${wf}/runs?per_page=100" --jq '.workflow_runs[] | select(.status == "completed") | .id' 2>/dev/null || true)
+              for id in $run_ids; do
+                gh api -X DELETE "repos/${{ github.repository }}/actions/runs/${id}" >/dev/null 2>&1 || true
+                usunieto=$((usunieto + 1))
+                [ "$usunieto" -ge 600 ] && break 3
+              done
+            done
+            [ "$usunieto" -eq 0 ] && break
+          done
+          done
